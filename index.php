@@ -1,6 +1,7 @@
 <?php 
 require_once 'includes/config_session.inc.php';
 require_once 'includes/signup_view.inc.php';
+require_once 'includes/login_view.inc.php';
 ?>
 
 <!DOCTYPE html>
@@ -15,17 +16,21 @@ require_once 'includes/signup_view.inc.php';
 </head>
 <body>
     <div class="login-wrap">
+        <h3>
+            <?php
+            out_username();
+            ?>
+         </h3>
         <h3>Login Page</h3>
 
         <form action="includes/login.inc.php" method="post" >
-            <label class="sr-only" for="username">Username</label>
             <input type="text" id="username" name="username" required placeholder="Username">
-
-            <label class="sr-only" for="password">Password</label>
             <input type="password" id="password" name="pwd" required placeholder="Password">
-
             <input type="submit" value="Login">
         </form>
+        <?php
+        check_login_errors();
+         ?>
 
         <h3>Signup Page</h3>
 
@@ -39,5 +44,11 @@ require_once 'includes/signup_view.inc.php';
     <?php
         check_signup_errors();
     ?>
+
+    <h3>Logout</h3>
+
+    <form action="includes/logout.inc.php" method="post" >  
+        <input type="submit" value="Logout">
+    </form>
 </body>
 </html>
